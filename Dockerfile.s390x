@@ -1,0 +1,18 @@
+# Dockerfile for s390x Alpine with OpenJDK 21
+# This caches the Java installation to speed up subsequent builds
+FROM --platform=linux/s390x alpine:latest
+
+# Install OpenJDK 21 and required packages
+RUN apk add --no-cache \
+    openjdk21-jdk \
+    bash
+
+# Set JAVA_HOME
+ENV JAVA_HOME=/usr/lib/jvm/java-21-openjdk
+ENV PATH=$JAVA_HOME/bin:$PATH
+
+# Create a working directory
+WORKDIR /workspace
+
+# Default command
+CMD ["bash"]

@@ -1,0 +1,31 @@
+name: Simple Bug Reproduction
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  reproduce-bug:
+    runs-on: ubuntu-latest
+    
+    steps:
+    - name: Checkout
+      uses: actions/checkout@v4
+      
+    - name: Setup Java 21
+      uses: actions/setup-java@v4
+      with:
+        java-version: '21'
+        distribution: 'temurin'
+        
+    - name: Setup QEMU for s390x
+      uses: docker/setup-qemu-action@v3
+      with:
+        platforms: s390x
+        
+    - name: Build s390x environment
+      run: docker build -f Dockerfile.s390x -t s390x-java21 .
+      
+    - name: Run comparison
+      run: ./compare-results.sh
